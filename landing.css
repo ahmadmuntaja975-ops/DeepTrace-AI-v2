@@ -1,0 +1,676 @@
+
+/* =========================================
+   DEEPTRACE AI — CINEMATIC LANDING PAGE
+   FINAL RELEASE V8
+========================================= */
+
+#dtLanding {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #02060b;
+    color: #eaffff;
+    font-family: 'Space Grotesk', 'Inter', Arial, sans-serif;
+    isolation: isolate;
+    transition: opacity .65s, transform .65s;
+}
+
+#dtLanding[hidden] {
+    display: none !important;
+}
+
+#dtLanding * {
+    box-sizing: border-box;
+}
+
+body.dt-landing-open {
+    overflow: hidden !important;
+}
+
+#dtLanding.dt-exit {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+/* BACKGROUND */
+
+.dt-background {
+    position: absolute;
+    inset: 0;
+    min-height: 100%;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 40%,
+            #004d4540,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 10% 80%,
+            #003c7130,
+            transparent 45%
+        ),
+        linear-gradient(
+            #00e5c509 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #00e5c509 1px,
+            transparent 1px
+        );
+
+    background-size:
+        auto, auto, 55px 55px, 55px 55px;
+}
+
+#dtParticles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* NAVIGATION */
+
+.dt-nav {
+    max-width: 1700px;
+    margin: auto;
+    padding: 24px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #ffffff10;
+}
+
+.dt-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.dt-logo {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #00e5c8;
+    border-radius: 12px;
+    background: #00e5c812;
+    color: #00e5c8;
+    box-shadow: 0 0 30px #00e5c825;
+}
+
+.dt-version {
+    font-family: monospace;
+    color: #7396a5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.dt-online {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #00e5c8;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.dt-online::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00e5c8;
+    box-shadow: 0 0 15px #00e5c8;
+    animation: dtPulse 2s infinite;
+}
+
+/* HERO SECTION */
+
+.dt-hero {
+    max-width: 1600px;
+    min-height: 75vh;
+    margin: auto;
+    padding: 55px 5%;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.dt-copy {
+    animation: dtReveal 1s ease both;
+}
+
+.dt-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border: 1px solid #00e5c840;
+    border-radius: 5px;
+    background: #00e5c809;
+    color: #00e5c8;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+#dtLanding .dt-title {
+    font-size: clamp(48px, 6.6vw, 110px);
+    line-height: .99;
+    font-weight: 800;
+    letter-spacing: -.075em;
+    margin: 0 0 28px;
+    color: #f1faff;
+    background: none;
+    -webkit-text-fill-color: initial;
+}
+
+.dt-title span {
+    display: block;
+    color: #00e5c8;
+    text-shadow: 0 0 50px #00e5c835;
+}
+
+.dt-description {
+    max-width: 560px;
+    color: #91a8b8;
+    font-size: 16px;
+    line-height: 1.85;
+    margin-bottom: 35px;
+}
+
+.dt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+#dtLanding button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#dtLaunch {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    padding: 20px 28px;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        110deg,
+        #00e5c8,
+        #00b4dd
+    );
+
+    color: #001b20;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 40px #00e5c830;
+    transition: .3s;
+}
+
+#dtLaunch:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 60px #00e5c850;
+}
+
+#dtLaunch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        #ffffff65,
+        transparent
+    );
+
+    transform: translateX(-120%);
+    animation: dtShine 4s infinite;
+    pointer-events: none;
+}
+
+#dtAbout {
+    padding: 19px 24px;
+    background: #07131c;
+    color: #a5c5ce;
+    border: 1px solid #26424c;
+    border-radius: 8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+#dtAbout:hover {
+    color: #00e5c8;
+    border-color: #00e5c8;
+}
+
+.dt-note {
+    margin-top: 24px;
+    font-size: 11px;
+    color: #7895a3;
+    line-height: 1.8;
+}
+
+/* HOLOGRAPHIC FACE */
+
+.dt-visual {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 1;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    animation: dtReveal 1.3s ease both;
+}
+
+.dt-orbit {
+    position: absolute;
+    border: 1px solid #00e5c830;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.dt-orbit-one {
+    inset: 3%;
+    border-style: dashed;
+    animation: dtRotate 40s linear infinite;
+}
+
+.dt-orbit-two {
+    inset: 10%;
+    border-top: 2px solid #00e5c8;
+    border-bottom: 2px solid #00e5c8;
+    animation: dtRotate 15s linear infinite reverse;
+}
+
+.dt-orbit-three {
+    inset: 19%;
+    border-color: #00e5c850;
+    box-shadow:
+        inset 0 0 70px #00e5c810,
+        0 0 50px #00e5c808;
+}
+
+.dt-orbit-four {
+    inset: 28%;
+    border-style: dotted;
+    animation: dtRotate 25s linear infinite;
+}
+
+.dt-radar {
+    position: absolute;
+    inset: 11%;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        from 0deg,
+        transparent 75%,
+        #00e5c825 99%,
+        transparent
+    );
+
+    animation: dtRotate 8s linear infinite;
+    pointer-events: none;
+}
+
+.dt-face {
+    position: relative;
+    width: 68%;
+    height: 76%;
+    filter: drop-shadow(0 0 10px #00e5c860);
+    animation: dtFloat 5s ease-in-out infinite;
+}
+
+.dt-face circle {
+    animation: dtPulse 3s ease infinite;
+}
+
+.dt-laser {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    top: 20%;
+    background: #aafff4;
+
+    box-shadow:
+        0 0 15px #00e5c8,
+        0 0 40px #00e5c8,
+        0 0 80px #00e5c8;
+
+    animation: dtScan 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.dt-hud {
+    position: absolute;
+    padding: 13px 17px;
+    background: #06131ce8;
+    backdrop-filter: blur(12px);
+    border: 1px solid #00e5c840;
+    border-radius: 7px;
+    font-family: monospace;
+    font-size: 10px;
+    color: #8fb9c3;
+    line-height: 1.8;
+    box-shadow: 0 10px 40px #0005;
+}
+
+.dt-hud strong {
+    display: block;
+    color: #00e5c8;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.dt-hud-a {
+    top: 15%;
+    left: 0;
+}
+
+.dt-hud-b {
+    bottom: 16%;
+    right: 0;
+}
+
+.dt-visual-label {
+    position: absolute;
+    bottom: 1%;
+    color: #7396a5;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* TECHNOLOGY STRIP */
+
+.dt-tech-strip {
+    max-width: 1500px;
+    margin: 0 auto 40px;
+    padding: 18px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    border-top: 1px solid #00e5c820;
+    border-bottom: 1px solid #00e5c820;
+    color: #769ca8;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.dt-tech-strip span::before {
+    content: '◆';
+    color: #00e5c8;
+    margin-right: 8px;
+}
+
+/* FEATURE SECTION */
+
+.dt-section-heading {
+    text-align: center;
+    padding: 35px 5%;
+}
+
+.dt-section-heading small {
+    color: #00e5c8;
+    font-family: monospace;
+    letter-spacing: 3px;
+}
+
+.dt-section-heading h2 {
+    color: #effcff;
+    font-size: clamp(28px, 4vw, 48px);
+    margin: 12px 0;
+    letter-spacing: -2px;
+}
+
+.dt-features {
+    max-width: 1600px;
+    margin: auto;
+    padding: 0 5% 65px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.dt-feature {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid #16313b;
+
+    background: linear-gradient(
+        145deg,
+        #0b1923,
+        #040b12
+    );
+
+    border-radius: 12px;
+    transition: .35s;
+}
+
+.dt-feature::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 2px;
+    background: #00e5c8;
+    transition: width .4s;
+}
+
+.dt-feature:hover::before {
+    width: 100%;
+}
+
+.dt-feature:hover {
+    transform: translateY(-7px);
+    border-color: #00e5c8;
+    box-shadow: 0 0 35px #00e5c815;
+}
+
+.dt-feature-number {
+    color: #00e5c8;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.dt-feature h3 {
+    color: #e4f6ff;
+    font-size: 20px;
+    margin: 17px 0 10px;
+}
+
+.dt-feature p {
+    color: #89a5b3;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* FOOTER */
+
+.dt-footer {
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px solid #ffffff12;
+    color: #7895a3;
+    font-size: 11px;
+}
+
+/* DASHBOARD HOME BUTTON */
+
+#dtReturn {
+    padding: 10px 15px;
+    background: #071a23;
+    border: 1px solid #00e5c850;
+    color: #00e5c8;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#dtReturn:hover {
+    background: #00e5c8;
+    color: #001b20;
+}
+
+/* ANIMATIONS */
+
+@keyframes dtRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes dtPulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+@keyframes dtFloat {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes dtScan {
+    0%, 100% {
+        top: 20%;
+    }
+
+    50% {
+        top: 80%;
+    }
+}
+
+@keyframes dtReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dtShine {
+    0%, 65% {
+        transform: translateX(-120%);
+    }
+
+    100% {
+        transform: translateX(120%);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .dt-hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+    }
+
+    .dt-copy {
+        text-align: center;
+    }
+
+    .dt-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dt-actions {
+        justify-content: center;
+    }
+
+    .dt-visual {
+        max-width: 480px;
+    }
+
+    .dt-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .dt-features {
+        grid-template-columns: 1fr;
+    }
+
+    .dt-version,
+    .dt-online {
+        display: none;
+    }
+
+    .dt-brand {
+        font-size: 19px;
+    }
+
+    .dt-hud {
+        padding: 8px;
+        font-size: 8px;
+    }
+
+    .dt-hud strong {
+        font-size: 8px;
+    }
+
+    .dt-footer {
+        flex-direction: column;
+    }
+
+    .dt-tech-strip {
+        gap: 14px;
+        font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dtLanding *,
+    #dtLanding *::before,
+    #dtLanding *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* END OF DEEPTRACE LANDING CSS */
